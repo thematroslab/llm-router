@@ -1,0 +1,31 @@
+[package]
+name = "llm-router"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+license = "MIT"
+publish = false
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "json"] }
+tokio = { version = "1", features = ["rt-multi-thread","macros","signal","process","net","io-util","time","sync","fs"] }
+reqwest = { version = "0.12", default-features = false, features = ["stream", "native-tls"] }
+native-tls = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+clap = { version = "4", features = ["derive"] }
+getrandom = "0.3"
+subtle = "2"
+hyper = { version = "1", features = ["server","http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+libc = "0.2"
+futures-util = "0.3"
+async-stream = "0.3"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+strip = true
+lto = "thin"

@@ -1,0 +1,9 @@
+/target/
+*.sock
+*.log
+.env*
+/config.toml
+.profile/
+credentials*
+*.pem
+*.key

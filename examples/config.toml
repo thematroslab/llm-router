@@ -1,0 +1,25 @@
+listen = "127.0.0.1:18085"
+
+[model]
+id = "swift-qwen4-35b-a3b"
+label = "Swift Qwen4 · Local"
+context_tokens = 196608
+max_output_tokens = 49152
+
+[ssh]
+service_unit = "strata-qwen.service"
+lock_path = "/etc/strata/model-lock"
+destination = "user@server.example"
+identity_file = "/absolute/path/to/identity"
+known_hosts_file = "/absolute/path/to/known_hosts"
+host_key_alias = "pinned.example"
+remote_port = 18082
+
+[limits]
+body_bytes = 8388608
+in_flight = 1
+connect_seconds = 8
+first_seconds = 120
+idle_seconds = 60
+total_seconds = 1800
+shutdown_seconds = 10
